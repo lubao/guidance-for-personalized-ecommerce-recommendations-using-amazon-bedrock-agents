@@ -26,6 +26,14 @@ You also need an AWS account with access to:
 - Amazon DynamoDB
 - Amazon Personalize (optional, for recommendations)
 
+> **⚠️ ARM64 images only.** AgentCore Runtime accepts **arm64** images exclusively. The provided `deploy.sh` / `update_runtime.sh` build on ARM64 CodeBuild automatically, so the standard flow needs no action. **If you build the Docker image manually on an x86 host**, a plain `docker build` silently produces an `amd64` image and the mismatch fails only later at `update-agent-runtime`. The `Dockerfile` now fails fast on the wrong architecture; to build arm64 on x86, set up emulation first:
+>
+> ```bash
+> docker run --privileged --rm tonistiigi/binfmt --install arm64
+> docker buildx create --use
+> docker buildx build --platform linux/arm64 -t <repo>:latest --push .
+> ```
+
 ## Setup
 
 ```bash
